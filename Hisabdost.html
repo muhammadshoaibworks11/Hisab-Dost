@@ -1133,31 +1133,49 @@ function renderQists(){
   </div>`;
  }).join(""):'<div class="empty">Abhi koi qist add nahi ki.</div>';
 }
-
+function formatDate(value){
+ if(!value)return "—";
+ const p=String(value).split("-");
+ if(p.length===3 && p[0].length===4){
+  return p[2]+"/"+p[1]+"/"+p[0];
+ }
+ return String(value);
+}
 function showPayments(id){
- const q=records.find(r=>r.id===id);if(!q)return;
+ const q=records.find(r=>r.id===id);
+ if(!q)return;
+
  const p=q.payments||[];
- alert(q.name+" Payment History\n\n"+(p.length?p.map(x=>x.date+" — "+money(x.amount)+" ("+(x.paymentMethod||"Cash")+")").join("\n"):"No payments yet.")+"\n\nTotal paid: "+money(q.paidTotal||0));
-}
 
-function renderTransactions(){
- const search=($("searchBox")?.value||"").toLowerCase();
- const list=records.filter(r=>r.type!=="qist").filter(r=>
-  (r.title||"").toLowerCase().includes(search)||
-  (r.category||"").toLowerCase().includes(search)
- );
- $("allTransactions").innerHTML=list.length?list.map(r=>`
- <div class="list-item">
-  <div><div class="item-title">${escapeHTML(r.title||"")}</div>
-   <div class="item-sub">${escapeHTML(r.date||"")} · ${escapeHTML(r.category||r.type)}</div></div>
-  <div class="item-actions">
-   <b class="${r.type==="income"||r.type==="savingsDeposit"?"green":"pink"}">${money(r.amount)}</b>
-   <button class="btn secondary small" onclick="editRecord('${r.id}')">Edit</button>
-   <button class="btn danger small" onclick="deleteRecord('${r.id}')">×</button>
+ const rows=p.length?p.map(x=>`
+  <div style="display:flex;justify-content:space-between;gap:10px;padding:12px;margin:8px 0;background:#111c30;border:1px solid #263b60;border-radius:12px">
+   <div>
+    <div style="color:#fff;font-weight:600">${formatDate(x.date)}</div>
+    <small style="color:#8fa9ca">${x.paymentMethod||"Cash"}</small>
+   </div>
+   <strong style="color:#38e6a5">${money(x.amount)}</strong>
   </div>
- </div>`).join(""):'<div class="empty">Koi transaction nahi mili.</div>';
-}
+ `).join(""):`<p style="color:#9db0ca;text-align:center;padding:20px">No payments yet.</p>`;
 
+ const overlay=document.createElement("div");
+ overlay.style.cssText="position:fixed;inset:0;background:#000b;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px";
+
+ overlay.innerHTML=`
+ <div style="width:100%;max-width:430px;max-height:85vh;overflow:auto;background:linear-gradient(145deg,#101c35,#080e1d);border:1px solid #24c8ff;border-radius:20px;padding:20px;box-shadow:0 0 25px #00cfff55;color:white">
+  <h3 style="margin:0 0 16px;color:#36d9ff">Payment History</h3>
+  <div style="color:#b9cbe3;margin-bottom:12px">${q.name}</div>
+  ${rows}
+  <div style="border-top:1px solid #29415e;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between">
+   <strong>Total Paid</strong>
+   <strong style="color:#38e6a5">${money(q.paidTotal||0)}</strong>
+  </div>
+  <button id="closePaymentHistory" style="width:100%;margin-top:18px;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#087dba,#00c6b7);color:white;font-weight:bold;font-size:15px">Close</button>
+ </div>`;
+
+ document.body.appendChild(overlay);
+ overlay.querySelector("#closePaymentHistory").onclick=()=>overlay.remove();
+ overlay.onclick=e=>{if(e.target===overlay)overlay.remove()};
+}
 function renderReport(){
  const month=$("reportMonth").value||localDate().slice(0,7);
  const s=monthStats(month);
