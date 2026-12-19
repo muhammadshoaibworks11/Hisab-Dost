@@ -181,6 +181,27 @@ hr{border:0;border-top:1px solid #293b59;margin:16px 0}
     transform: translateX(-50%) translateY(0);
   }
 }
+
+/* Professional responsive polish */
+:root{--bg:#070c1b;--panel:#111b31;--panel2:#192744;--border:#304568}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 12% -8%,#153b59 0,transparent 38%),radial-gradient(ellipse at 92% 8%,#30204f 0,transparent 34%),linear-gradient(160deg,#080d1c,#070b17 72%);letter-spacing:.1px}
+header{max-width:700px;margin:auto}main{max-width:700px}
+.neon-card,.stat,.hero{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.neon-card{background:linear-gradient(145deg,rgba(26,43,73,.94),rgba(13,22,40,.96));border-color:rgba(95,132,184,.3);box-shadow:0 12px 30px #0005,inset 0 1px 0 #ffffff12}
+.stat{background:linear-gradient(145deg,rgba(28,46,78,.94),rgba(14,23,42,.97));border-color:rgba(83,119,171,.32);transition:transform .2s,border-color .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-2px);border-color:#00dff077;box-shadow:0 10px 26px #0005,0 0 18px #00dff018}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#10384c,#20234d 58%,#38214f);border-color:#43839b66}
+.btn{border-radius:14px;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 22px #00cfff28}.btn:active{transform:scale(.985)}
+input,select{background:rgba(7,16,32,.9);border-color:#344b70}
+.nav{background:rgba(8,15,29,.94);border-color:#30415f;box-shadow:0 -8px 28px #0004}
+.nav button{font-weight:700}.nav button.active{text-shadow:0 0 12px #00eaff55}
+.settings-card{position:relative;overflow:hidden}.settings-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--cyan),var(--purple),var(--pink))}
+.settings-card img{border-radius:50%;filter:drop-shadow(0 0 8px #00dfff55)}
+.settings-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%;font-size:22px;background:radial-gradient(circle at 30% 25%,#ffffff35,#ffffff08 58%),linear-gradient(145deg,#17465b,#35265e);border:1px solid #6ceaff55;box-shadow:0 0 18px #00dfff25,inset 0 1px 4px #ffffff30}
+.transaction-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.transaction-amount{white-space:nowrap;text-align:right;font-size:13px}
+@media(max-width:380px){.stat{padding:12px}.stat strong{font-size:16px}.nav button{font-size:9px}.nav-icon{width:26px;height:26px}}
+@media(min-width:760px){main{padding:0 24px}.grid{gap:15px}.neon-card{padding:20px}}
+
 </style>
 </head>
 
@@ -399,7 +420,7 @@ hr{border:0;border-top:1px solid #293b59;margin:16px 0}
   <button class="btn secondary full" onclick="exportCSV()">📊 DOWNLOAD CSV</button>
  </div>
 
- <div class="neon-card" style="margin-top:13px">
+ <div class="neon-card settings-card" style="margin-top:13px">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
    <img src="savings.png.jpeg" style="width:38px;height:38px;object-fit:contain" alt="Yearly Summary">
    <h3 style="margin:0">Yearly Summary</h3>
@@ -448,7 +469,7 @@ hr{border:0;border-top:1px solid #293b59;margin:16px 0}
   <p id="userEmail"></p>
  </div>
 
- <div class="neon-card" style="margin-top:13px">
+ <div class="neon-card settings-card" style="margin-top:13px">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
    <img src="savings.png.jpeg" style="width:38px;height:38px;object-fit:contain" alt="Savings">
    <h3 style="margin:0">Savings Manager</h3>
@@ -469,7 +490,7 @@ hr{border:0;border-top:1px solid #293b59;margin:16px 0}
   <div id="savingsHistory"><div class="empty">No savings entries yet.</div></div>
  </div>
 
- <div class="neon-card" style="margin-top:13px">
+ <div class="neon-card settings-card" style="margin-top:13px">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
    <img src="savings.png.jpeg" style="width:38px;height:38px;object-fit:contain" alt="Backup">
    <h3 style="margin:0">Backup & Restore</h3>
@@ -499,6 +520,15 @@ hr{border:0;border-top:1px solid #293b59;margin:16px 0}
 
   <hr>
 
+  <div class="neon-card settings-card" style="margin-top:13px">
+   <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px">
+    <div class="settings-icon" aria-hidden="true">✦</div>
+    <div><h3 style="margin:0">About Hisab Dost</h3><div class="muted">Your personal finance companion</div></div>
+   </div>
+   <p class="note" style="font-size:12px">Hisab Dost helps you manage salary and income, daily expenses, installment payments, savings deposits and withdrawals, transaction history, monthly and yearly reports, PDF and CSV exports, backups, and your Family Workspace.</p>
+   <hr>
+   <p class="note" style="font-size:12px"><b class="cyan">Roman Urdu</b><br>Hisab Dost aap ki maali maloomat ko asani se manage karne mein madad karta hai. Aap salary aur doosri aamdani, rozana kharchay, qiston ki payments, savings jama aur withdrawal, aur tamam transactions ka record rakh sakte hain. Monthly aur yearly reports dekhein, PDF aur CSV export karein, backup banayein, aur Family Workspace ke zariye ghar walon ke sath records manage karein.</p>
+  </div>
   <button class="btn danger full" onclick="logout()">🚪 LOG OUT</button>
  </div>
 
@@ -1105,9 +1135,47 @@ function recordHTML(r){
  const sign=positive?"+":"−";
  return `<div class="list-item">
  <div><div class="item-title">${escapeHTML(title)}</div>
- <div class="item-sub">${escapeHTML(r.date||"")} · ${escapeHTML(r.category||r.type||"")}</div></div>
+ <div class="item-sub">${escapeHTML(formatDate(r.date))} · ${escapeHTML(r.category||r.type||"")}</div></div>
  <div style="text-align:right"><b class="${positive?"green":"pink"}">${sign}${money(r.amount)}</b></div>
  </div>`;
+}
+
+function renderTransactions(){
+ const host=$("allTransactions");
+ if(!host)return;
+ const query=($("searchBox")?.value||"").trim().toLowerCase();
+ const list=records.filter(r=>{
+  const haystack=[r.title||r.name||"",r.category||"",r.type||"",r.paymentMethod||"",r.date||"",r.dueDate||""].join(" ").toLowerCase();
+  return !query||haystack.includes(query);
+ });
+ if(!list.length){
+  host.innerHTML='<div class="empty">'+(query?'No matching transactions found.':'No transactions available yet.')+'</div>';
+  return;
+ }
+ host.innerHTML=list.map(r=>{
+  const isQist=r.type==="qist",isPayment=r.type==="qistPayment";
+  const positive=r.type==="income"||r.type==="savingsDeposit";
+  const title=r.title||r.name||(isPayment?"Installment payment":"Record");
+  const amount=isQist?Number(r.total||0):Number(r.amount||0);
+  const sign=isQist?"":(positive?"+":"−");
+  const typeLabel=({income:"Income",expense:"Expense",qist:"Installment",qistPayment:"Qist payment",savingsDeposit:"Savings deposit",savingsWithdrawal:"Savings withdrawal"})[r.type]||r.type||"Record";
+  const date=r.date||(isQist?r.dueDate:"");
+  const actions=isPayment?'<span class="pill">Payment record</span>':`<div class="item-actions"><button class="btn secondary small" onclick="editRecord('${r.id}')">EDIT</button><button class="btn danger small" onclick="deleteRecord('${r.id}')">DELETE</button></div>`;
+  return `<div class="list-item">
+   <div style="min-width:0;flex:1">
+    <div class="item-title">${escapeHTML(title)}</div>
+    <div class="transaction-meta"><span class="pill">${escapeHTML(typeLabel)}</span>
+     ${r.category?`<span class="pill">${escapeHTML(r.category)}</span>`:""}
+     ${date?`<span class="pill">${escapeHTML(formatDate(date))}</span>`:""}
+     ${r.paymentMethod?`<span class="pill">${escapeHTML(r.paymentMethod)}</span>`:""}
+    </div>
+    ${isQist?`<div class="item-sub">Paid ${money(r.paidTotal||0)} · Remaining ${money(Math.max(0,Number(r.total||0)-Number(r.paidTotal||0)))}</div>`:""}
+   </div>
+   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px">
+    <b class="transaction-amount ${positive?"green":isQist?"purple":"pink"}">${sign}${money(amount)}</b>${actions}
+   </div>
+  </div>`;
+ }).join("");
 }
 
 function renderQists(){
@@ -1122,7 +1190,7 @@ function renderQists(){
    </div>
    <div class="progress"><div style="width:${percent}%"></div></div>
    <div class="muted">Paid ${money(paid)} / ${money(q.total)}</div>
-   <div class="muted" style="margin-top:5px">${q.monthly>0?"Usual monthly: "+money(q.monthly)+" · ":""}Due: ${escapeHTML(q.dueDate||"Not set")}</div>
+   <div class="muted" style="margin-top:5px">${q.monthly>0?"Usual monthly: "+money(q.monthly)+" · ":""}Due: ${escapeHTML(q.dueDate?formatDate(q.dueDate):"Not set")}</div>
    <div class="cyan" style="font-size:13px;margin-top:7px">Remaining: ${money(remaining)}</div>
    <div class="item-actions" style="margin-top:10px">
     ${remaining>0?`<button class="btn small" onclick="payQist('${q.id}')">PAY QIST</button>`:""}
@@ -1135,11 +1203,19 @@ function renderQists(){
 }
 function formatDate(value){
  if(!value)return "—";
- const p=String(value).split("-");
- if(p.length===3 && p[0].length===4){
-  return p[2]+"/"+p[1]+"/"+p[0];
+ const raw=String(value);
+ const match=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(match){
+  const date=new Date(Number(match[1]),Number(match[2])-1,Number(match[3]));
+  if(!Number.isNaN(date.getTime()))return date.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
  }
- return String(value);
+ const parsed=new Date(raw);
+ return Number.isNaN(parsed.getTime())?raw:parsed.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+}
+function formatMonth(value){
+ const match=String(value||"").match(/^(\d{4})-(\d{2})$/);
+ if(!match)return String(value||"");
+ return new Date(Number(match[1]),Number(match[2])-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
 }
 function showPayments(id){
  const q=records.find(r=>r.id===id);
@@ -1180,7 +1256,7 @@ function renderReport(){
  const month=$("reportMonth").value||localDate().slice(0,7);
  const s=monthStats(month);
  $("reportSummary").innerHTML=`
- <p class="muted">${escapeHTML(month)} Summary</p>
+ <p class="muted">${escapeHTML(formatMonth(month))} Summary</p>
  <div class="list-item"><span>Income</span><b class="green">${money(s.income)}</b></div>
  <div class="list-item"><span>Expenses + Qist payments</span><b class="pink">${money(s.expense)}</b></div>
  <div class="list-item"><span>Added to Savings</span><b class="cyan">${money(s.savingsAdded)}</b></div>
@@ -1201,7 +1277,7 @@ function renderSavingsHistory(){
   const added=r.type==="savingsDeposit";
   return `<div class="list-item">
    <div><div class="item-title">${escapeHTML(r.title||(added?"Savings deposit":"Savings withdrawal"))}</div>
-    <div class="item-sub">${escapeHTML(r.date||"")} · ${escapeHTML(r.paymentMethod||"")}</div></div>
+    <div class="item-sub">${escapeHTML(formatDate(r.date))} · ${escapeHTML(r.paymentMethod||"")}</div></div>
    <b class="${added?"green":"pink"}">${added?"+":"−"}${money(r.amount)}</b>
   </div>`;
  }).join(""):'<div class="empty">No savings entries yet.</div>';
@@ -1228,7 +1304,7 @@ async function exportPDF(){
  const {jsPDF}=window.jspdf;
  const doc=new jsPDF();
  doc.setFontSize(21);doc.text("HISAB DOST",15,20);
- doc.setFontSize(11);doc.text("Monthly Financial Report: "+month,15,30);
+ doc.setFontSize(11);doc.text("Monthly Financial Report: "+formatMonth(month),15,30);
  doc.text("Income: "+money(s.income),15,43);
  doc.text("Expenses: "+money(s.expense),15,51);
  doc.text("Net Balance: "+money(s.balance),15,59);
@@ -1237,7 +1313,7 @@ async function exportPDF(){
  s.list.forEach((r,i)=>{
   if(y>275){doc.addPage();y=20}
   doc.setFontSize(9);
-  doc.text(`${r.date||""} | ${String(r.title||"").slice(0,35)} | ${money(r.amount)} | ${r.type}`,15,y);
+  doc.text(`${formatDate(r.date)} | ${String(r.title||r.name||"").slice(0,35)} | ${money(r.amount)} | ${r.type}`,15,y);
   y+=8;
  });
  doc.save("Hisab-Dost-"+month+".pdf");
